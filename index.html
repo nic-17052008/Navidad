@@ -92,8 +92,7 @@ input{font:1.1rem Georgia,serif;padding:10px;border-radius:10px;border:1px solid
 <section class="screen" id="cal"><div class="lights" id="lt"></div><h1 id="ct"></h1><p class="sub" id="cs"></p><div class="grid" id="g"></div><p class="tip" id="tip">Cada puerta se abre en su día. Las que ya abriste se quedan abiertas.</p><div class="deco">🎅 🎄 ⛄ 🎁 🦌</div></section>
 
 <div class="modal" id="m"><div class="box" id="bx"><div class="n" id="mn"></div><div class="e" id="me"></div><h2 id="mt"></h2><div id="mx"></div><button class="btn" id="mc">Cerrar</button></div></div>
-
-<div class="modal" id="adm"><div class="box"><h2>🔑 Administrador</h2><input id="ap" type="password" autocomplete="off" placeholder="Contraseña"><p class="tip" id="ae"></p><button class="btn" id="ab">Entrar</button><button class="btn ghost" id="ax">Cancelar</button></div></div>
+<div class="modal" id="adm"><div class="box"><h2>🔑 Administrador</h2><input id="ap" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Contraseña"><p class="tip" id="ae"></p><button class="btn" id="ab">Entrar</button><button class="btn ghost" id="ax">Cancelar</button></div></div>
 <script>
 /* ============ ✏️ EDITA SOLO ESTA PARTE ============ */
 var CONFIG={
@@ -222,7 +221,7 @@ function sha256(ascii){
 /* Modo administrador: toca el título 5 veces, o abre la página con #admin al final del enlace */
 function adminOpen(){$("ae").textContent="";$("ap").value="";$("adm").classList.add("on");setTimeout(function(){$("ap").focus()},50)}
 function adminTry(){
-  if(sha256("cal2026:"+$("ap").value)===ADMIN_HASH){$("adm").classList.remove("on");preview=true;$("tip").textContent="🔓 Modo administrador: ves todas las puertas sin esperar. Toca el título 5 veces para salir.";render()}
+  if(sha256("cal2026:"+$("ap").value.trim())===ADMIN_HASH){$("adm").classList.remove("on");preview=true;$("tip").textContent="🔓 Modo administrador: ves todas las puertas sin esperar. Toca el título 5 veces para salir.";render()}
   else $("ae").textContent="Contraseña incorrecta";
 }
 $("ab").onclick=adminTry;
