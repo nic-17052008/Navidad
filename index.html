@@ -93,7 +93,7 @@ input{font:1.1rem Georgia,serif;padding:10px;border-radius:10px;border:1px solid
 
 <div class="modal" id="m"><div class="box" id="bx"><div class="n" id="mn"></div><div class="e" id="me"></div><h2 id="mt"></h2><div id="mx"></div><button class="btn" id="mc">Cerrar</button></div></div>
 
-<div class="modal" id="adm"><div class="box"><h2>🔑 Administrador <small style="font-weight:400;font-size:.6em;color:var(--muted)">v3</small></h2><input id="ap" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Contraseña"><p class="tip" id="ae"></p><button class="btn" id="ab">Entrar</button><button class="btn ghost" id="ax">Cancelar</button></div></div>
+<div class="modal" id="adm"><div class="box"><h2>🔑 Administrador</h2><input id="ap" type="password" autocomplete="off" placeholder="Contraseña"><p class="tip" id="ae"></p><button class="btn" id="ab">Entrar</button><button class="btn ghost" id="ax">Cancelar</button></div></div>
 <script>
 /* ============ ✏️ EDITA SOLO ESTA PARTE ============ */
 var CONFIG={
@@ -102,7 +102,7 @@ var CONFIG={
   titulo:"Nuestro calendario de Navidad",
   color:"red",               // "red" o "green"
   pin:"",                    // pon un PIN (ej. "1225") o déjalo vacío. No es seguridad real, solo una barrera ligera
-  inicio:[2026,11,30]        // año, mes (1-12), día en que se abre la primera puerta
+  inicio:[2026,12,1]        // año, mes (1-12), día en que se abre la primera puerta
 };
 /* Cada puerta: [emoji, título, mensaje, extras opcionales]
    extras: {img:"fotos/1.jpg", audio:"audios/1.mp3", link:"https://...", linkTexto:"Escucharla", tipo:"vale"}
@@ -222,8 +222,8 @@ function sha256(ascii){
 /* Modo administrador: toca el título 5 veces, o abre la página con #admin al final del enlace */
 function adminOpen(){$("ae").textContent="";$("ap").value="";$("adm").classList.add("on");setTimeout(function(){$("ap").focus()},50)}
 function adminTry(){
-  if(sha256("cal2026:"+$("ap").value.trim())===ADMIN_HASH){$("adm").classList.remove("on");preview=true;$("tip").textContent="🔓 Modo administrador: ves todas las puertas sin esperar. Toca el título 5 veces para salir.";render()}
-  else $("ae").textContent="Contraseña incorrecta (v3)";
+  if(sha256("cal2026:"+$("ap").value)===ADMIN_HASH){$("adm").classList.remove("on");preview=true;$("tip").textContent="🔓 Modo administrador: ves todas las puertas sin esperar. Toca el título 5 veces para salir.";render()}
+  else $("ae").textContent="Contraseña incorrecta";
 }
 $("ab").onclick=adminTry;
 $("ax").onclick=function(){$("adm").classList.remove("on")};
