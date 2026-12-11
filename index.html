@@ -74,6 +74,9 @@ body{background:linear-gradient(180deg,rgba(181,40,60,.10),transparent 220px),va
 .btn{display:inline-block;background:var(--main);color:#fff;border:0;border-radius:999px;padding:10px 24px;font:1rem Georgia,serif;cursor:pointer;text-decoration:none;margin:4px}
 .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--muted)}
 input{font:1.1rem Georgia,serif;padding:10px;border-radius:10px;border:1px solid var(--muted);background:var(--card);color:var(--ink);text-align:center;margin:10px 0;width:180px}
+.papel{background:#fffaf0;color:#7a1f2b;border-radius:6px;padding:16px;margin:0 0 14px;font-size:1.05rem;line-height:1.5;transform:rotate(-1.5deg);box-shadow:0 3px 8px rgba(0,0,0,.3);min-height:64px;display:flex;align-items:center;justify-content:center}
+.papel.pop{animation:pop .4s}
+@keyframes pop{from{transform:scale(.3) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(-1.5deg);opacity:1}}
 .tip{color:var(--muted);font-size:.85rem;margin-top:22px}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:30}
 </style>
@@ -105,7 +108,7 @@ var CONFIG={
   inicio:[2026,12,1]        // año, mes (1-12), día en que se abre la primera puerta
 };
 /* Cada puerta: [emoji, título, mensaje, extras opcionales]
-   extras: {img:"fotos/1.jpg", audio:"audios/1.mp3", link:"https://...", linkTexto:"Escucharla", tipo:"vale"}
+   extras: {img:"fotos/1.jpg", audio:"audios/1.mp3", link:"https://...", linkTexto:"Escucharla", tipo:"vale", bote:["papelito 1","papelito 2"]}
    Las fotos y audios los subes al mismo repositorio de GitHub y pones la ruta relativa. */
 var D=[
 ["📓","3 cosas que admiro de ti","A veces se me olvida decírtelo en voz alta, así que te lo dejo por escrito para que lo leas siempre que quieras. Motivo 1: Tu manera de querer a los demás quizás no lo demuestras con cariño etc pero gente sabe que si te necesitan vas a estar para ell@s. Motivo 2: La forma en la que buscas que siempre esté feliz o al menos reirme con cualquier cosa solo para que esté bn. Motivo 3: La manera de querer hablar las cosas y darme esa seguridad de poder hablarlas tambien contigo sin sentirme juzgada."],
@@ -125,7 +128,20 @@ var D=[
 ["🕯️","Vela aromática","Enciéndela cuando quieras un ambiente acogedor. Huele casi tan bien como tú."],
 ["🍿","Palomitas","Abre esto y ponte cómoda. Hoy manda la jefa: tú eliges la peli, pides la comida que te apetezca y yo me encargo de todo lo demás.",{tipo:"vale"}],
 ["🥾","Nota de ruta","Guarda energía: hoy nos escapamos a dar un paseo largo por la naturaleza."],
-["🫙","Bote de abrazos y besos","Vale infinito: abre este bote y saca un papelito cada vez que necesites un abrazo fuerte o un beso.",{tipo:"vale"}],
+["🫙","Bote de abrazos y besos","Vale infinito: abre este bote y saca un papelito cada vez que necesites un abrazo fuerte o un beso.",{tipo:"vale",bote:[
+"Un abrazo de 20 segundos, sin soltar hasta que tú quieras 🤗",
+"Un beso en la frente, de esos que lo dicen todo 😘",
+"Abrazo por detrás mientras haces cualquier cosa",
+"Un beso largo, de los de película",
+"Abrazo en el sofá con manta incluida",
+"Mil besitos por toda la cara, sin excepción",
+"Un abrazo de oso que te levanta del suelo",
+"Un beso en la mano y otro en la mejilla",
+"Cinco minutos de mimos sin mirar el móvil",
+"Un abrazo y que me cuentes qué tal tu día",
+"Un beso de buenos días, aunque sea tarde",
+"Abrazo sorpresa: tienes que cobrarlo YA 💌"
+]}],
 ["📷","Marco de fotos vacío","Este marco está vacío por una razón: vamos a rellenarlo pronto. Prepárate para una tarde de fotos juntos haciendo el tonto."],
 ["🎀","Pinzas, coleteros o diadema","Un pequeño detalle para recogerte el pelo cuando quieras estar cómoda (aunque me encantas de cualquier forma)."],
 ["🧤","Guantes de invierno","Para que no tengas excusa para soltarme la mano cuando salgamos a pasear este invierno."],
@@ -167,6 +183,17 @@ function show(i){
   if(ex.img){var im=document.createElement("img");im.src=ex.img;im.alt="";mx.appendChild(im)}
   var p=document.createElement("p");p.textContent=x[2];mx.appendChild(p);
   if(ex.audio){var a=document.createElement("audio");a.controls=true;a.src=ex.audio;mx.appendChild(a)}
+  if(ex.bote){
+    var r=document.createElement("div");r.className="papel";r.textContent="Toca el bote para sacar un papelito";
+    var bt=document.createElement("button");bt.className="btn";bt.textContent="🫙 Sacar un papelito";
+    var ult=-1;
+    bt.onclick=function(){
+      var n;do{n=Math.floor(Math.random()*ex.bote.length)}while(n===ult&&ex.bote.length>1);
+      ult=n;r.classList.remove("pop");void r.offsetWidth;
+      r.textContent=ex.bote[n];r.classList.add("pop");
+    };
+    mx.appendChild(r);mx.appendChild(bt);mx.appendChild(document.createElement("br"));
+  }
   if(ex.link){var l=document.createElement("a");l.className="btn ghost";l.href=ex.link;l.target="_blank";l.rel="noopener";l.textContent=ex.linkTexto||"Abrir enlace";mx.appendChild(l);mx.appendChild(document.createElement("br"))}
   $("m").classList.add("on");
   if(ex.tipo==="gran")confetti();
